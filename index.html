@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyHub - Online Tutoring & Learning Platform</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #4a6bff;
+            --secondary: #ff6b6b;
+            --accent: #6c5ce7;
+            --light: #f8f9fa;
+            --dark: #2d3436;
+            --success: #00b894;
+            --warning: #fdcb6e;
+            --gray: #636e72;
+        }
+
+        body {
+            background-color: #f5f7ff;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .logo i {
+            font-size: 2.2rem;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            padding: 0.5rem 1rem;
+            border-radius: 30px;
+        }
+
+        nav a:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 0.6rem 1.5rem;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background-color: white;
+            color: var(--primary);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--light);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-secondary:hover {
+            background-color: white;
+            color: var(--primary);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 5rem 0;
+            background: linear-gradient(rgba(74, 107, 255, 0.9), rgba(108, 92, 231, 0.9)), url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+        }
+
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        /* Subjects Section */
+        .subjects {
+            padding: 5rem 0;
+            background-color: white;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--dark);
+            margin-bottom: 1rem;
+        }
+
+        .section-title p {
+            color: var(--gray);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .subjects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .subject-card {
+            background-color: var(--light);
+            border-radius: 10px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .subject-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .subject-card i {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .subject-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Features Section */
+        .features {
+            padding: 5rem 0;
+            background-color: #f5f7ff;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .feature-card i {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 4rem 0 2rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 50px;
+            height: 3px;
+            background-color: var(--primary);
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-column ul li a {
+            color: #b2bec3;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .footer-column ul li a:hover {
+            color: white;
+            padding-left: 5px;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #b2bec3;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background-color: white;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 500px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            position: relative;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--gray);
+        }
+
+        .modal-title {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: var(--dark);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(74, 107, 255, 0.2);
+            outline: none;
+        }
+
+        .subject-select {
+            height: 120px;
+        }
+
+        /* Dashboard Styles */
+        .dashboard {
+            display: none;
+            padding: 2rem 0;
+        }
+
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .dashboard-title {
+            font-size: 2rem;
+            color: var(--dark);
+        }
+
+        .dashboard-nav {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .dashboard-nav a {
+            padding: 1rem 1.5rem;
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .dashboard-nav a.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+
+        .tutors-grid, .notes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .tutor-card, .note-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .tutor-card:hover, .note-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .tutor-img {
+            height: 200px;
+            background-color: #ddd;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .tutor-info, .note-info {
+            padding: 1.5rem;
+        }
+
+        .tutor-name, .note-title {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .tutor-subject, .note-subject {
+            color: var(--primary);
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+        }
+
+        .tutor-rating {
+            color: var(--warning);
+            margin-bottom: 1rem;
+        }
+
+        .tutor-price, .note-price {
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: var(--success);
+            margin-bottom: 1rem;
+        }
+
+        .card-actions {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        /* Live Session Styles */
+        .live-session {
+            display: flex;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .session-options {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .session-option {
+            background-color: white;
+            border-radius: 10px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .session-option:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .session-option i {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .session-display {
+            flex: 2;
+            background-color: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            min-height: 400px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .session-display i {
+            font-size: 5rem;
+            color: var(--primary);
+            margin-bottom: 2rem;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            nav ul {
+                gap: 1rem;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .live-session {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-graduation-cap"></i>
+                    <span>StudyHub</span>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#subjects">Subjects</a></li>
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#" id="helpline-link">Helpline</a></li>
+                    </ul>
+                </nav>
+                <div class="auth-buttons">
+                    <button class="btn btn-primary" id="register-tutor-btn">Register as Tutor</button>
+                    <button class="btn btn-secondary" id="register-student-btn">Register as Student</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>Learn Anything, Anytime, Anywhere</h1>
+            <p>Connect with expert tutors, access AI-generated study materials, and join live sessions to enhance your learning experience.</p>
+            <div class="hero-buttons">
+                <button class="btn btn-primary" id="find-tutor-btn">Find a Tutor</button>
+                <button class="btn btn-secondary" id="explore-notes-btn">Explore Notes</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Subjects Section -->
+    <section class="subjects" id="subjects">
+        <div class="container">
+            <div class="section-title">
+                <h2>Subjects We Cover</h2>
+                <p>Expert tutoring and study materials across a wide range of subjects</p>
+            </div>
+            <div class="subjects-grid">
+                <div class="subject-card">
+                    <i class="fas fa-laptop-code"></i>
+                    <h3>Computer Science</h3>
+                    <p>Programming, Algorithms, Data Structures</p>
+                </div>
+                <div class="subject-card">
+                    <i class="fas fa-robot"></i>
+                    <h3>AI & Machine Learning</h3>
+                    <p>Neural Networks, Deep Learning, AI Applications</p>
+                </div>
+                <div class="subject-card">
+                    <i class="fas fa-rocket"></i>
+                    <h3>Rocket Technology</h3>
+                    <p>Aerospace Engineering, Propulsion Systems</p>
+                </div>
+                <div class="subject-card">
+                    <i class="fas fa-dna"></i>
+                    <h3>Biology</h3>
+                    <p>Genetics, Microbiology, Ecology</p>
+                </div>
+                <div class="subject-card">
+                    <i class="fas fa-flask"></i>
+                    <h3>Chemistry</h3>
+                    <p>Organic, Inorganic, Physical Chemistry</p>
+                </div>
+                <div class="subject-card">
+                    <i class="fas fa-landmark"></i>
+                    <h3>History</h3>
+                    <p>World History, Ancient Civilizations</p>
+                </div>
+                <div class="subject-card">
+                    <i class="fas fa-palette"></i>
+                    <h3>Arts</h3>
+                    <p>Visual Arts, Music, Literature</p>
+                </div>
+                <div class="subject-card">
+                    <i class="fas fa-network-wired"></i>
+                    <h3>IT & Networking</h3>
+                    <p>Cybersecurity, Cloud Computing, Databases</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Platform Features</h2>
+                <p>Everything you need for successful online learning</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i class="fas fa-chalkboard-teacher"></i>
+                    <h3>Expert Tutors</h3>
+                    <p>Connect with qualified tutors in various subjects for personalized learning.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-file-alt"></i>
+                    <h3>AI-Generated Notes</h3>
+                    <p>Access comprehensive study materials created by our AI for just $1.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-video"></i>
+                    <h3>Live Sessions</h3>
+                    <p>Join audio or video live sessions with tutors for real-time learning.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-project-diagram"></i>
+                    <h3>Project Assistance</h3>
+                    <p>Get help with your projects and connect with professionals.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-credit-card"></i>
+                    <h3>Secure Payments</h3>
+                    <p>Safe and secure payment processing with automatic commission.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-mobile-alt"></i>
+                    <h3>Mobile Friendly</h3>
+                    <p>Access our platform from any device, anywhere.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>StudyHub</h3>
+                    <p>Your gateway to quality online education with expert tutors and comprehensive study materials.</p>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#subjects">Subjects</a></li>
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#" id="footer-helpline">Helpline</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Resources</h3>
+                    <ul>
+                        <li><a href="#">Tutor Registration</a></li>
+                        <li><a href="#">Student Registration</a></li>
+                        <li><a href="#">AI Notes</a></li>
+                        <li><a href="#">Live Sessions</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Us</h3>
+                    <ul>
+                        <li><a href="mailto:support@studyhub.com">support@studyhub.com</a></li>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Feedback</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 StudyHub. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Tutor Registration Modal -->
+    <div class="modal" id="tutor-registration-modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2 class="modal-title">Register as a Tutor</h2>
+            <form id="tutor-registration-form">
+                <div class="form-group">
+                    <label for="tutor-name">Full Name</label>
+                    <input type="text" id="tutor-name" class="form-control" placeholder="Enter your full name" required>
+                </div>
+                <div class="form-group">
+                    <label for="tutor-email">Email Address</label>
+                    <input type="email" id="tutor-email" class="form-control" placeholder="Enter your email" required>
+                </div>
+                <div class="form-group">
+                    <label for="tutor-subjects">Subjects You Teach</label>
+                    <select id="tutor-subjects" class="form-control subject-select" multiple required>
+                        <option value="computer-science">Computer Science</option>
+                        <option value="ai-ml">AI & Machine Learning</option>
+                        <option value="rocket-tech">Rocket Technology</option>
+                        <option value="biology">Biology</option>
+                        <option value="chemistry">Chemistry</option>
+                        <option value="history">History</option>
+                        <option value="arts">Arts</option>
+                        <option value="it">IT & Networking</option>
+                    </select>
+                    <small>Hold Ctrl to select multiple subjects</small>
+                </div>
+                <div class="form-group">
+                    <label for="tutor-price">Hourly Rate ($)</label>
+                    <input type="number" id="tutor-price" class="form-control" placeholder="Enter your hourly rate" min="5" required>
+                </div>
+                <div class="form-group">
+                    <label for="tutor-bio">Bio/Description</label>
+                    <textarea id="tutor-bio" class="form-control" rows="4" placeholder="Tell students about your teaching experience and qualifications" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Register as Tutor</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Student Registration Modal -->
+    <div class="modal" id="student-registration-modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2 class="modal-title">Register as a Student</h2>
+            <form id="student-registration-form">
+                <div class="form-group">
+                    <label for="student-name">Full Name</label>
+                    <input type="text" id="student-name" class="form-control" placeholder="Enter your full name" required>
+                </div>
+                <div class="form-group">
+                    <label for="student-email">Email Address</label>
+                    <input type="email" id="student-email" class="form-control" placeholder="Enter your email" required>
+                </div>
+                <div class="form-group">
+                    <label for="student-interests">Subjects of Interest</label>
+                    <select id="student-interests" class="form-control subject-select" multiple required>
+                        <option value="computer-science">Computer Science</option>
+                        <option value="ai-ml">AI & Machine Learning</option>
+                        <option value="rocket-tech">Rocket Technology</option>
+                        <option value="biology">Biology</option>
+                        <option value="chemistry">Chemistry</option>
+                        <option value="history">History</option>
+                        <option value="arts">Arts</option>
+                        <option value="it">IT & Networking</option>
+                    </select>
+                    <small>Hold Ctrl to select multiple subjects</small>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Register as Student</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Student Dashboard -->
+    <div class="dashboard" id="student-dashboard">
+        <div class="container">
+            <div class="dashboard-header">
+                <h2 class="dashboard-title">Student Dashboard</h2>
+                <button class="btn btn-primary" id="back-to-home">Back to Home</button>
+            </div>
+            <div class="dashboard-nav">
+                <a href="#" class="active" data-tab="find-tutors">Find Tutors</a>
+                <a href="#" data-tab="ai-notes">AI Notes</a>
+                <a href="#" data-tab="tutors-live">Tutors Live</a>
+                <a href="#" data-tab="projects">Projects</a>
+            </div>
+
+            <!-- Find Tutors Tab -->
+            <div class="dashboard-tab" id="find-tutors-tab">
+                <h3>Available Tutors</h3>
+                <div class="tutors-grid">
+                    <!-- Tutor cards will be dynamically generated -->
+                    <div class="tutor-card">
+                        <div class="tutor-img" style="background-image: url('https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80');"></div>
+                        <div class="tutor-info">
+                            <h4 class="tutor-name">Dr. Sarah Johnson</h4>
+                            <p class="tutor-subject">Computer Science & AI</p>
+                            <div class="tutor-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                                <span>4.5 (128 reviews)</span>
+                            </div>
+                            <p class="tutor-price">$45/hour</p>
+                            <div class="card-actions">
+                                <button class="btn btn-primary">Book Session</button>
+                                <button class="btn btn-secondary">View Profile</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tutor-card">
+                        <div class="tutor-img" style="background-image: url('https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80');"></div>
+                        <div class="tutor-info">
+                            <h4 class="tutor-name">Prof. Michael Chen</h4>
+                            <p class="tutor-subject">Rocket Technology & Physics</p>
+                            <div class="tutor-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <span>5.0 (96 reviews)</span>
+                            </div>
+                            <p class="tutor-price">$60/hour</p>
+                            <div class="card-actions">
+                                <button class="btn btn-primary">Book Session</button>
+                                <button class="btn btn-secondary">View Profile</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tutor-card">
+                        <div class="tutor-img" style="background-image: url('https://images.unsplash.com/photo-1580489944761-15a19d654956?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80');"></div>
+                        <div class="tutor-info">
+                            <h4 class="tutor-name">Dr. Emily Rodriguez</h4>
+                            <p class="tutor-subject">Biology & Chemistry</p>
+                            <div class="tutor-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="far fa-star"></i>
+                                <span>4.0 (87 reviews)</span>
+                            </div>
+                            <p class="tutor-price">$40/hour</p>
+                            <div class="card-actions">
+                                <button class="btn btn-primary">Book Session</button>
+                                <button class="btn btn-secondary">View Profile</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI Notes Tab -->
+            <div class="dashboard-tab" id="ai-notes-tab" style="display: none;">
+                <h3>AI-Generated Study Notes</h3>
+                <p>Purchase comprehensive notes for just $1 each. Buy 4 notes and get 1 free!</p>
+                <div class="notes-grid">
+                    <!-- Note cards will be dynamically generated -->
+                    <div class="note-card">
+                        <div class="note-info">
+                            <h4 class="note-title">Introduction to Machine Learning</h4>
+                            <p class="note-subject">AI & Machine Learning</p>
+                            <p class="note-description">Comprehensive guide covering supervised and unsupervised learning algorithms with practical examples.</p>
+                            <p class="note-price">$1</p>
+                            <div class="card-actions">
+                                <button class="btn btn-primary">Purchase</button>
+                                <button class="btn btn-secondary">Preview</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="note-card">
+                        <div class="note-info">
+                            <h4 class="note-title">Rocket Propulsion Systems</h4>
+                            <p class="note-subject">Rocket Technology</p>
+                            <p class="note-description">Detailed explanation of different propulsion systems used in modern rockets and spacecraft.</p>
+                            <p class="note-price">$1</p>
+                            <div class="card-actions">
+                                <button class="btn btn-primary">Purchase</button>
+                                <button class="btn btn-secondary">Preview</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="note-card">
+                        <div class="note-info">
+                            <h4 class="note-title">Data Structures & Algorithms</h4>
+                            <p class="note-subject">Computer Science</p>
+                            <p class="note-description">Complete reference for essential data structures and algorithms with implementation examples.</p>
+                            <p class="note-price">$1</p>
+                            <div class="card-actions">
+                                <button class="btn btn-primary">Purchase</button>
+                                <button class="btn btn-secondary">Preview</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tutors Live Tab -->
+            <div class="dashboard-tab" id="tutors-live-tab" style="display: none;">
+                <h3>Live Tutoring Sessions</h3>
+                <p>Join live audio or video sessions with expert tutors in real-time.</p>
+                
+                <div class="live-session">
+                    <div class="session-options">
+                        <div class="session-option" data-type="audio">
+                            <i class="fas fa-microphone"></i>
+                            <h4>Audio Live Session</h4>
+                            <p>Join an audio-only session with a tutor</p>
+                        </div>
+                        <div class="session-option" data-type="video">
+                            <i class="fas fa-video"></i>
+                            <h4>Video Live Session</h4>
+                            <p>Join a video session with screen sharing</p>
+                        </div>
+                    </div>
+                    <div class="session-display">
+                        <i class="fas fa-headset"></i>
+                        <h3>Select a session type to begin</h3>
+                        <p>Choose between audio or video live tutoring sessions</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Projects Tab -->
+            <div class="dashboard-tab" id="projects-tab" style="display: none;">
+                <h3>Student Projects</h3>
+                <p>Share your projects and get assistance from professionals.</p>
+                <div class="form-group">
+                    <label for="project-title">Project Title</label>
+                    <input type="text" id="project-title" class="form-control" placeholder="Enter your project title">
+                </div>
+                <div class="form-group">
+                    <label for="project-description">Project Description</label>
+                    <textarea id="project-description" class="form-control" rows="4" placeholder="Describe your project in detail"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="project-subject">Subject Area</label>
+                    <select id="project-subject" class="form-control">
+                        <option value="computer-science">Computer Science</option>
+                        <option value="ai-ml">AI & Machine Learning</option>
+                        <option value="rocket-tech">Rocket Technology</option>
+                        <option value="biology">Biology</option>
+                        <option value="chemistry">Chemistry</option>
+                        <option value="history">History</option>
+                        <option value="arts">Arts</option>
+                        <option value="it">IT & Networking</option>
+                    </select>
+                </div>
+                <button class="btn btn-primary">Submit Project</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Helpline Modal -->
+    <div class="modal" id="helpline-modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2 class="modal-title">Contact Helpline</h2>
+            <p>Choose how you would like to contact our support team:</p>
+            <div style="display: flex; flex-direction: column; gap: 1rem; margin-top: 2rem;">
+                <button class="btn btn-primary" id="whatsapp-btn">
+                    <i class="fab fa-whatsapp"></i> Message via WhatsApp
+                </button>
+                <button class="btn btn-primary" id="call-btn">
+                    <i class="fas fa-phone"></i> Call Helpline
+                </button>
+                <button class="btn btn-primary" id="message-btn">
+                    <i class="fas fa-envelope"></i> Send Message
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Modal functionality
+        const tutorModal = document.getElementById('tutor-registration-modal');
+        const studentModal = document.getElementById('student-registration-modal');
+        const helplineModal = document.getElementById('helpline-modal');
+        const closeButtons = document.querySelectorAll('.close-modal');
+        const registerTutorBtn = document.getElementById('register-tutor-btn');
+        const registerStudentBtn = document.getElementById('register-student-btn');
+        const helplineLink = document.getElementById('helpline-link');
+        const footerHelpline = document.getElementById('footer-helpline');
+        const studentDashboard = document.getElementById('student-dashboard');
+        const backToHomeBtn = document.getElementById('back-to-home');
+        const findTutorBtn = document.getElementById('find-tutor-btn');
+        const exploreNotesBtn = document.getElementById('explore-notes-btn');
+        const dashboardNavLinks = document.querySelectorAll('.dashboard-nav a');
+        const sessionOptions = document.querySelectorAll('.session-option');
+
+        // Open modals
+        registerTutorBtn.addEventListener('click', () => {
+            tutorModal.style.display = 'flex';
+        });
+
+        registerStudentBtn.addEventListener('click', () => {
+            studentModal.style.display = 'flex';
+        });
+
+        helplineLink.addEventListener('click', (e) => {
+            e.preventDefault();
+            helplineModal.style.display = 'flex';
+        });
+
+        footerHelpline.addEventListener('click', (e) => {
+            e.preventDefault();
+            helplineModal.style.display = 'flex';
+        });
+
+        // Close modals
+        closeButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                tutorModal.style.display = 'none';
+                studentModal.style.display = 'none';
+                helplineModal.style.display = 'none';
+            });
+        });
+
+        // Close modal when clicking outside
+        window.addEventListener('click', (e) => {
+            if (e.target === tutorModal) {
+                tutorModal.style.display = 'none';
+            }
+            if (e.target === studentModal) {
+                studentModal.style.display = 'none';
+            }
+            if (e.target === helplineModal) {
+                helplineModal.style.display = 'none';
+            }
+        });
+
+        // Form submissions
+        document.getElementById('tutor-registration-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Tutor registration submitted successfully!');
+            tutorModal.style.display = 'none';
+        });
+
+        document.getElementById('student-registration-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Student registration submitted successfully!');
+            studentModal.style.display = 'none';
+            // Show student dashboard
+            document.querySelector('main').style.display = 'none';
+            studentDashboard.style.display = 'block';
+        });
+
+        // Show student dashboard
+        findTutorBtn.addEventListener('click', () => {
+            document.querySelector('main').style.display = 'none';
+            studentDashboard.style.display = 'block';
+        });
+
+        exploreNotesBtn.addEventListener('click', () => {
+            document.querySelector('main').style.display = 'none';
+            studentDashboard.style.display = 'block';
+            // Switch to AI Notes tab
+            document.querySelector('.dashboard-nav a.active').classList.remove('active');
+            document.querySelector('.dashboard-nav a[data-tab="ai-notes"]').classList.add('active');
+            document.querySelector('.dashboard-tab:not([style*="display: none"])').style.display = 'none';
+            document.getElementById('ai-notes-tab').style.display = 'block';
+        });
+
+        // Back to home
+        backToHomeBtn.addEventListener('click', () => {
+            studentDashboard.style.display = 'none';
+            document.querySelector('main').style.display = 'block';
+        });
+
+        // Dashboard navigation
+        dashboardNavLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const tabId = link.getAttribute('data-tab') + '-tab';
+                
+                // Update active link
+                dashboardNavLinks.forEach(l => l.classList.remove('active'));
+                link.classList.add('active');
+                
+                // Show selected tab
+                document.querySelectorAll('.dashboard-tab').forEach(tab => {
+                    tab.style.display = 'none';
+                });
+                document.getElementById(tabId).style.display = 'block';
+            });
+        });
+
+        // Live session options
+        sessionOptions.forEach(option => {
+            option.addEventListener('click', () => {
+                const type = option.getAttribute('data-type');
+                const display = document.querySelector('.session-display');
+                
+                if (type === 'audio') {
+                    display.innerHTML = `
+                        <i class="fas fa-microphone"></i>
+                        <h3>Audio Live Session</h3>
+                        <p>Connecting you to an audio tutoring session...</p>
+                        <div style="margin-top: 2rem;">
+                            <button class="btn btn-primary" style="margin-right: 1rem;">Join Session</button>
+                            <button class="btn btn-secondary">Cancel</button>
+                        </div>
+                    `;
+                } else {
+                    display.innerHTML = `
+                        <i class="fas fa-video"></i>
+                        <h3>Video Live Session</h3>
+                        <p>Connecting you to a video tutoring session...</p>
+                        <div style="margin-top: 2rem;">
+                            <button class="btn btn-primary" style="margin-right: 1rem;">Join Session</button>
+                            <button class="btn btn-secondary">Cancel</button>
+                        </div>
+                    `;
+                }
+            });
+        });
+
+        // Helpline buttons
+        document.getElementById('whatsapp-btn').addEventListener('click', () => {
+            alert('Opening WhatsApp to contact our helpline...');
+            helplineModal.style.display = 'none';
+        });
+
+        document.getElementById('call-btn').addEventListener('click', () => {
+            alert('Calling helpline...');
+            helplineModal.style.display = 'none';
+        });
+
+        document.getElementById('message-btn').addEventListener('click', () => {
+            alert('Opening message form...');
+            helplineModal.style.display = 'none';
+        });
+    </script>
+</body>
+</html>
